@@ -1,4 +1,4 @@
-/** Deployment story — aligned with ../terraform-infra and .github/workflows/ecr-push.yml */
+/** Deployment story — aligned with ../terraform-infra and .github/workflows/build-push-deploy-cicd.yml */
 export const deployArchitecture = {
   terraformProject: "terraform-infra",
   siteHost: "portfolio.alxphelps.com",
@@ -12,6 +12,24 @@ export const deployArchitecture = {
   ssmTargetTag: "Project=portfolio",
   portfolioRepoUrl: "https://github.com/alxphelps/portfolio",
   terraformRepoUrl: "https://github.com/alxphelps/terraform-infra",
+} as const;
+
+// Pin the source revisions so later edits don't shift the highlighted lines.
+const portfolio = `${deployArchitecture.portfolioRepoUrl}/blob/9357d83468fee8de3f1b819641fd394389d5f051`;
+const workflow = `${portfolio}/.github/workflows/build-push-deploy-cicd.yml`;
+const terraform = `${deployArchitecture.terraformRepoUrl}/blob/7cf8a493920ce78c6e19e736bbf2cf203b9d9c88`;
+const ami = "https://github.com/alxphelps/docker-compose-ami/blob/a7ea737cdf5f0865d99b0a982eced13bc82710ad";
+
+export const diagramSources = {
+  github: deployArchitecture.terraformRepoUrl,
+  actions: `${workflow}#L22-L61`,
+  ecr: `${workflow}#L37-L56`,
+  ssm: `${workflow}#L76-L98`,
+  compose: `${portfolio}/deploy/ssm-deploy.sh#L16-L29`,
+  route53: `${terraform}/route53.tf#L8-L31`,
+  alb: `${terraform}/alb.tf#L58-L71`,
+  asg: `${terraform}/asg.tf#L34-L69`,
+  nginx: `${ami}/scripts/provision.sh#L49-L70`,
 } as const;
 
 export const deployFlowSteps = [

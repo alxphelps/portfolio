@@ -11,13 +11,15 @@ import {
   Server,
   Workflow,
 } from "lucide-react";
-import { deployArchitecture, deployFlowSteps, terraformResources } from "@/lib/deploy-architecture";
+import { deployArchitecture, deployFlowSteps, diagramSources, terraformResources } from "@/lib/deploy-architecture";
 
 function FlowNode({
+  href,
   icon: Icon,
   label,
   accent = "violet",
 }: {
+  href: string;
   icon: ComponentType<{ className?: string }>;
   label: string;
   accent?: "violet" | "orange" | "fuchsia";
@@ -30,14 +32,19 @@ function FlowNode({
         : "from-violet-500/35 to-fuchsia-500/10";
 
   return (
-    <div
-      className={`flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-b ${ring} p-3 shadow-lg shadow-black/25 md:flex-1 md:flex-col md:px-2 md:py-5 md:text-center xl:py-6`}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} source on GitHub (opens in a new tab)`}
+      className={`group relative flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-b ${ring} p-3 shadow-lg shadow-black/25 transition-colors hover:border-violet-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400 md:flex-1 md:flex-col md:px-2 md:py-5 md:text-center xl:py-6`}
     >
+      <ExternalLink className="absolute right-2 top-2 size-3.5 text-muted-foreground group-hover:text-foreground" aria-hidden />
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-background/80 xl:h-12 xl:w-12">
         <Icon className="h-5 w-5 text-violet-300" aria-hidden />
       </div>
       <p className="text-sm font-semibold text-foreground md:text-xs lg:text-sm xl:text-base">{label}</p>
-    </div>
+    </a>
   );
 }
 
@@ -111,25 +118,25 @@ export function DeploymentArchitecture() {
 
         <div className="mt-10 space-y-5">
           <DiagramRow title="CI/CD pipeline">
-            <FlowNode icon={Github} label="GitHub" />
+            <FlowNode icon={Github} label="GitHub" href={diagramSources.github} />
             <FlowArrow />
-            <FlowNode icon={Workflow} label="GitHub Actions" accent="fuchsia" />
+            <FlowNode icon={Workflow} label="GitHub Actions" href={diagramSources.actions} accent="fuchsia" />
             <FlowArrow />
-            <FlowNode icon={Box} label="Amazon ECR" accent="orange" />
+            <FlowNode icon={Box} label="Amazon ECR" href={diagramSources.ecr} accent="orange" />
             <FlowArrow />
-            <FlowNode icon={Server} label="SSM Run Command" />
+            <FlowNode icon={Server} label="SSM Run Command" href={diagramSources.ssm} />
             <FlowArrow />
-            <FlowNode icon={Container} label="Docker Compose" />
+            <FlowNode icon={Container} label="Docker Compose" href={diagramSources.compose} />
           </DiagramRow>
 
           <DiagramRow title="Infrastructure">
-            <FlowNode icon={Globe} label="Route 53" />
+            <FlowNode icon={Globe} label="Route 53" href={diagramSources.route53} />
             <FlowArrow />
-            <FlowNode icon={Lock} label="ALB + ACM" accent="fuchsia" />
+            <FlowNode icon={Lock} label="ALB + ACM" href={diagramSources.alb} accent="fuchsia" />
             <FlowArrow />
-            <FlowNode icon={Server} label="EC2 (ASG)" />
+            <FlowNode icon={Server} label="EC2 (ASG)" href={diagramSources.asg} />
             <FlowArrow />
-            <FlowNode icon={Cloud} label="nginx → app" accent="orange" />
+            <FlowNode icon={Cloud} label="nginx → app" href={diagramSources.nginx} accent="orange" />
           </DiagramRow>
         </div>
 
