@@ -29,14 +29,14 @@ export function SiteHeader() {
               className="h-full w-full object-cover object-top"
             />
           </span>
-          <span className="hidden flex-col leading-tight sm:flex">
+          <span className="flex flex-col leading-tight">
             <span className="text-sm font-semibold tracking-tight text-foreground">{site.shortName}</span>
             <span className="text-[11px] text-muted-foreground">{site.title}</span>
           </span>
         </Link>
 
         <nav
-          className="absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 rounded-full p-[1px] md:flex"
+          className="z-20 ml-auto hidden rounded-full p-px md:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2"
           style={{
             background: "linear-gradient(120deg, hsl(263 70% 50% / 0.55), hsl(280 70% 50% / 0.35), hsl(25 95% 50% / 0.45))",
           }}
@@ -59,13 +59,17 @@ export function SiteHeader() {
           type="button"
           className="ml-auto inline-flex items-center justify-center rounded-lg p-2 text-muted-foreground md:hidden"
           aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      <div
+      <nav
+        id="mobile-nav"
+        aria-label="Mobile"
         className={cn(
           "border-t border-white/5 bg-background/95 px-4 py-4 backdrop-blur-xl md:hidden",
           open ? "block" : "hidden",
@@ -83,7 +87,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </div>
-      </div>
+      </nav>
     </header>
   );
 }

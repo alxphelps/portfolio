@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/site-footer";
+import { site } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Phelps — Senior DevOps Engineer | AWS, Kubernetes & Terraform",
+  title: `${site.name} — ${site.title} | ${site.tagline}`,
   description:
-    "Portfolio of Alex Phelps — Senior DevOps engineer in Wilmington, NC. AWS, EKS, Terraform, Vault, and CI/CD in production.",
+    "Alex Phelps is a Senior DevOps Engineer in Wilmington, NC. He runs Kubernetes on AWS, automates infrastructure with Terraform, and builds AI agents for Amazon EKS.",
 };
 
 export default function RootLayout({

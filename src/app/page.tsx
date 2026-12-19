@@ -2,7 +2,7 @@ import { Hero } from "@/components/landing/hero";
 import { About } from "@/components/landing/about";
 import { TrustStrip } from "@/components/landing/trust-strip";
 import { DeploymentArchitecture } from "@/components/landing/deployment-architecture";
-import { CaseStudies } from "@/components/landing/case-studies";
+import { Experience } from "@/components/landing/experience";
 import { ContactCta } from "@/components/landing/contact-cta";
 
 export default function Home() {
@@ -12,7 +12,7 @@ export default function Home() {
       <About />
       <TrustStrip />
       <DeploymentArchitecture />
-      <CaseStudies />
+      <Experience />
       <ContactCta />
     </>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
@@ -13,11 +13,12 @@ export function ContactCta() {
               <div className="max-w-2xl xl:max-w-3xl">
                 <h2 className="text-[clamp(1.5rem,3vw,2.25rem)] font-semibold tracking-tight">Get in touch</h2>
                 <p className="mt-[clamp(0.75rem,2vh,1.25rem)] text-[clamp(1rem,1.2vw,1.125rem)] text-muted-foreground">
-                  Open to discussions around Platform Engineering, DevOps, AWS, and infrastructure automation. Usually respond within one business day.
+                  Let’s talk about AWS, Kubernetes, or how AI agents can help your platform team.
+                  I usually reply within one business day.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-[clamp(0.75rem,2vh,1rem)] lg:items-end">
-                <Button variant="gradient" size="lg" className="gap-2 rounded-full px-8" asChild>
+                <Button variant="gradient" size="lg" className="gap-2 rounded-full px-3 sm:px-8" asChild>
                   <Link href={site.emailHref}>
                     <Mail className="h-4 w-4" />
                     {site.email}

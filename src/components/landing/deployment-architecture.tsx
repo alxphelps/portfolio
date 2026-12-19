@@ -11,18 +11,15 @@ import {
   Server,
   Workflow,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { deployArchitecture, deployFlowSteps, terraformResources } from "@/lib/deploy-architecture";
 
 function FlowNode({
   icon: Icon,
   label,
-  sub,
   accent = "violet",
 }: {
   icon: ComponentType<{ className?: string }>;
   label: string;
-  sub?: string;
   accent?: "violet" | "orange" | "fuchsia";
 }) {
   const ring =
@@ -34,21 +31,20 @@ function FlowNode({
 
   return (
     <div
-      className={`flex min-w-[9.5rem] flex-col items-center rounded-2xl border border-white/10 bg-gradient-to-b ${ring} p-4 text-center shadow-lg shadow-black/25 backdrop-blur-sm`}
+      className={`flex w-full min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-b ${ring} p-3 shadow-lg shadow-black/25 md:flex-1 md:flex-col md:px-2 md:py-5 md:text-center xl:py-6`}
     >
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-background/80">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-background/80 xl:h-12 xl:w-12">
         <Icon className="h-5 w-5 text-violet-300" aria-hidden />
       </div>
-      <p className="mt-3 text-sm font-semibold text-foreground">{label}</p>
-      {sub ? <p className="mt-1 text-xs leading-snug text-muted-foreground">{sub}</p> : null}
+      <p className="text-sm font-semibold text-foreground md:text-xs lg:text-sm xl:text-base">{label}</p>
     </div>
   );
 }
 
-function FlowArrow({ className }: { className?: string }) {
+function FlowArrow() {
   return (
-    <div className={`flex shrink-0 items-center justify-center text-violet-400/70 ${className ?? ""}`} aria-hidden>
-      <ArrowRight className="h-5 w-5" />
+    <div className="flex shrink-0 items-center justify-center text-violet-400/70" aria-hidden>
+      <ArrowRight className="h-4 w-4 rotate-90 md:rotate-0 xl:h-5 xl:w-5" />
     </div>
   );
 }
@@ -63,7 +59,7 @@ function DiagramRow({
   return (
     <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6">
       <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{title}</p>
-      <div className="flex flex-col items-center gap-4 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-3">
+      <div className="flex flex-col gap-1.5 md:flex-row lg:gap-3 xl:gap-5">
         {children}
       </div>
     </div>
@@ -85,9 +81,6 @@ function FileLink({ href, label }: { href: string; label: string }) {
 }
 
 export function DeploymentArchitecture() {
-  const { terraformProject, siteHost, awsRegion, ecrRepository, vpcCidr, amiNamePattern, ssmTargetTag } =
-    deployArchitecture;
-
   return (
     <section id="architecture" className="section-pad scroll-mt-24 border-t border-white/5">
       <div className="page-shell">
@@ -118,25 +111,25 @@ export function DeploymentArchitecture() {
 
         <div className="mt-10 space-y-5">
           <DiagramRow title="CI/CD pipeline">
-            <FlowNode icon={Github} label="GitHub" sub="" />
-            <FlowArrow className="hidden lg:flex" />
-            <FlowNode icon={Workflow} label="GitHub Actions" sub="" accent="fuchsia" />
-            <FlowArrow className="hidden lg:flex" />
-            <FlowNode icon={Box} label="Amazon ECR" sub="" accent="orange" />
-            <FlowArrow className="hidden lg:flex" />
-            <FlowNode icon={Server} label="SSM Run Command" sub="" />
-            <FlowArrow className="hidden lg:flex" />
-            <FlowNode icon={Container} label="Docker Compose" sub="" />
+            <FlowNode icon={Github} label="GitHub" />
+            <FlowArrow />
+            <FlowNode icon={Workflow} label="GitHub Actions" accent="fuchsia" />
+            <FlowArrow />
+            <FlowNode icon={Box} label="Amazon ECR" accent="orange" />
+            <FlowArrow />
+            <FlowNode icon={Server} label="SSM Run Command" />
+            <FlowArrow />
+            <FlowNode icon={Container} label="Docker Compose" />
           </DiagramRow>
 
           <DiagramRow title="Infrastructure">
-            <FlowNode icon={Globe} label="Route 53" sub="" />
-            <FlowArrow className="hidden lg:flex" />
-            <FlowNode icon={Lock} label="ALB + ACM" sub="" accent="fuchsia" />
-            <FlowArrow className="hidden lg:flex" />
-            <FlowNode icon={Server} label="EC2 (ASG)" sub="" />
-            <FlowArrow className="hidden lg:flex" />
-            <FlowNode icon={Cloud} label="nginx → app" sub="" accent="orange" />
+            <FlowNode icon={Globe} label="Route 53" />
+            <FlowArrow />
+            <FlowNode icon={Lock} label="ALB + ACM" accent="fuchsia" />
+            <FlowArrow />
+            <FlowNode icon={Server} label="EC2 (ASG)" />
+            <FlowArrow />
+            <FlowNode icon={Cloud} label="nginx → app" accent="orange" />
           </DiagramRow>
         </div>
 
